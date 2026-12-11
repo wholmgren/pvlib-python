@@ -55,6 +55,13 @@ CONTAINER_CHANGES = {
     'pvsystem.v_from_i[series]': 'Series give a Series, not an ndarray',
 }
 
+# relative tolerance, by case, where it isn't 1e-10. SciPy's solver stops
+# when the maximum power point voltage is within 1.5e-8, so that voltage and
+# the currents that depend on it (i_mp, i_xx) differ between platforms, whose
+# exp and log differ in the last bit
+RTOL = {f'singlediode[{kind}, lambertw]': 1e-7
+        for kind in ('scalar', 'ndarray', 'series')}
+
 LAT, LON = 32.2, -110.9
 
 

@@ -12,7 +12,7 @@ import numpy as np
 import pytest
 from numpy.testing import assert_allclose
 
-from ._array_api_cases import CASES, CONTAINER_CHANGES, run
+from ._array_api_cases import CASES, CONTAINER_CHANGES, RTOL, run
 from .conftest import TESTS_DATA_DIR, has_numba
 
 MAIN = json.loads(
@@ -43,10 +43,12 @@ def test_same_as_before_port(name):
         assert now['error'] in ('TypeError', 'ValueError', 'UFuncTypeError')
         return
     assert now['type'] != 'error', f'raised {now["error"]}'
-    _assert_same(now, before, name in CONTAINER_CHANGES, name)
+    _assert_same(now, before, name in CONTAINER_CHANGES, name,
+                 rtol=RTOL.get(name, 1e-10))
 
 
-def _assert_same(now, before, any_container, where, names=True):
+def _assert_same(now, before, any_container, where, names=True,
+                 rtol=1e-10):
     old, new = before['type'], now['type']
     if old == 'dict':
         assert new in ('dict', 'DataFrame'), f'{where}: {new}, not a dict'
@@ -57,7 +59,7 @@ def _assert_same(now, before, any_container, where, names=True):
         frame = new == 'DataFrame'
         for k, v in before['items'].items():
             _assert_same(items[k], v, any_container or frame,
-                         f'{where}[{k}]', names=not frame)
+                         f'{where}[{k}]', names=not frame, rtol=rtol)
         return
     if old == 'DataFrame':
         assert new == 'DataFrame', f'{where}: {new}, not a DataFrame'
@@ -65,7 +67,7 @@ def _assert_same(now, before, any_container, where, names=True):
         assert now['order'] == before['order'], f'{where}: columns'
         for k, v in before['columns'].items():
             _assert_same(now['columns'][k], v, any_container,
-                         f'{where}[{k}]')
+                         f'{where}[{k}]', rtol=rtol)
         return
     if not any_container:
         assert new == old, f'{where}: {new}, not {old}'
@@ -78,5 +80,5 @@ def _assert_same(now, before, any_container, where, names=True):
     values, expected = (np.asarray(now['values'], float),
                         np.asarray(before['values'], float))
     assert values.shape == expected.shape, f'{where}: shape'
-    assert_allclose(values, expected, rtol=1e-10, atol=1e-10, equal_nan=True,
+    assert_allclose(values, expected, rtol=rtol, atol=1e-10, equal_nan=True,
                     err_msg=where)
