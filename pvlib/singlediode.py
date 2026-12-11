@@ -2,6 +2,8 @@
 Low-level functions for solving the single diode equation.
 """
 
+import math
+
 import numpy as np
 import pandas as pd
 from pvlib import _array_api as _xa
@@ -796,11 +798,13 @@ def _lambertw_v_from_i(current, photocurrent, saturation_current,
         Gsh = xp.where(idx_p, Gsh, 1.)
         exponent = (-I + IL + I0) / (Gsh * a)
         # LambertW argument, cannot be float128, may overflow to np.inf.
-        # exp gets at most 700, so that it stays finite and an overflow
-        # stays out of the derivatives
+        # exp gets at most a little less than the log of the largest
+        # number (700 for float64, 87 for float32), so that it stays
+        # finite and an overflow stays out of the derivatives
+        limit = 0.98 * math.log(xp.finfo(exponent.dtype).max)
         with _xa.errstate(xp, over='ignore'):
-            argW = I0 / (Gsh * a) * xp.exp(xp.minimum(exponent, 700.))
-        argW = xp.where(exponent > 700., xp.inf, argW)
+            argW = I0 / (Gsh * a) * xp.exp(xp.minimum(exponent, limit))
+        argW = xp.where(exponent > limit, xp.inf, argW)
 
         # Only compute the log of the argument, from which W is calculated
         # where the argument overflowed, if it did

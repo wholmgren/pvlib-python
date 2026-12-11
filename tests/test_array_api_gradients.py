@@ -15,7 +15,7 @@ from numpy.testing import assert_allclose
 
 from pvlib import atmosphere, clearsky
 
-from ._supported_functions import SUPPORTED, function
+from ._supported_functions import SUPPORTED, function, unix_parameters
 from .test_array_api import _jax, _torch, _restore_jax_x64  # noqa: F401
 
 
@@ -57,15 +57,24 @@ def _check(case, values, gradients):
             f'{np.asarray(x)[bad].tolist()}. {HOW_TO_FIX}')
 
 
+@pytest.mark.parametrize('dtype', ['float64', 'float32'])
 @pytest.mark.parametrize('case', list(SUPPORTED))
-def test_torch_gradients_are_finite(case):
+def test_torch_gradients_are_finite(case, dtype):
+    # float32, the default of PyTorch and JAX, overflows where float64
+    # doesn't: exp(89) is inf
     torch = _torch()
     _skip_unpromised(case)
     entry = SUPPORTED[case]
+    if dtype == 'float32' and entry.float32 is not True:
+        pytest.skip(f'no float32 promised: {entry.float32}')
     names = _differentiated(entry)
-    inputs = {k: torch.tensor(v, dtype=torch.float64,
-                              requires_grad=k in names)
-              for k, v in entry.arrays.items()}
+    # Unix seconds are float64 whatever the data
+    unix = unix_parameters(case)
+    inputs = {}
+    for k, v in entry.arrays.items():
+        inputs[k] = torch.tensor(
+            v, requires_grad=k in names,
+            dtype=torch.float64 if k in unix else getattr(torch, dtype))
     loss = _loss(function(case)(**inputs, **entry.params), torch)
     gradients = torch.autograd.grad(loss, [inputs[k] for k in names],
                                     allow_unused=True)

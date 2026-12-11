@@ -280,8 +280,7 @@ def unix_to_doy(t, *, xp):
     >>> unix_to_doy(datetime_to_unix(pd.Timestamp('2026-12-31 23:00')))
     np.float64(365.0)
     """
-    if t.dtype != xp.float64:
-        raise TypeError(f't must be float64, not {t.dtype}')
+    _xa._check_unix(t, xp)
     return _xa.unix_to_civil(t, xp)[3]
 
 

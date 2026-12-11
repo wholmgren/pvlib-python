@@ -153,11 +153,9 @@ seconds with :py:func:`pvlib.tools.unix_to_doy`, which works on any array
 library and inside ``jax.jit``.
 
 Unix seconds must be float64: in float32 they resolve only 128 seconds, so
-the functions that take them raise ``TypeError`` for float32 seconds. Integer seconds are converted to
-float64, also with float32 data. PyTorch and JAX create float32 arrays by
-default. In JAX, enable float64 first with
-``jax.config.update('jax_enable_x64', True)``. GPUs without float64, such as
-Apple's, can't calculate solar position.
+the functions that take them raise ``TypeError`` for float32 seconds.
+Integer seconds are converted to float64, also with float32 data. See
+:ref:`array-libraries-float32` for libraries and GPUs without float64.
 
 .. _array-libraries-time-series:
 
@@ -250,6 +248,52 @@ otherwise make the gradient of the whole day NaN.
 Input checks that need values, such as the check of ``a_r`` in
 :py:func:`~pvlib.iam.martin_ruiz`, are skipped inside ``jax.jit`` and for
 Dask arrays, whose values aren't known yet.
+
+
+.. _array-libraries-float32:
+
+float32 and GPUs
+----------------
+
+PyTorch and JAX create float32 arrays by default, and GPUs are fastest with
+them. The supported functions keep float32 inputs as float32, on the device
+they are on, and their results then agree with float64 to 4 or more of
+float32's 7 digits. pvlib's tests check this for every function in the list
+above except for :py:func:`~pvlib.pvsystem.v_from_i`, which loses digits as
+``resistance_shunt`` grows: the open circuit voltage of a 34 V module is
+off by 0.003 V at 10,000 ohm and by 1 V at 1,000,000 ohm, which a module
+reaches in low light. Use float64 for it.
+
+Times are the exception. Solar position and the time series functions work
+in float64 whatever the dtype of their data, and raise ``TypeError`` where
+there is none, rather than return a solar position that is minutes off:
+
+- JAX has float64 only after
+  ``jax.config.update('jax_enable_x64', True)``;
+- some GPUs have no float64 at all, Apple's among them. There, calculate
+  solar position on the CPU and move the angles, which float32 holds well,
+  to the GPU:
+
+.. code-block:: python
+
+    import torch
+    from pvlib import irradiance, solarposition
+
+    position = solarposition.spa_python(times, latitude, longitude)
+    gpu = torch.device('mps')
+    zenith = torch.tensor(position['apparent_zenith'].to_numpy(),
+                          dtype=torch.float32, device=gpu)
+    azimuth = torch.tensor(position['azimuth'].to_numpy(),
+                           dtype=torch.float32, device=gpu)
+    aoi = irradiance.aoi(surface_tilt, 180., zenith, azimuth)
+
+The day of year needs no float64, so functions that take datetimes for it,
+such as :py:func:`~pvlib.irradiance.get_extra_radiation`, work everywhere.
+
+A GPU pays off for large arrays. On an Apple M-series laptop,
+:py:func:`~pvlib.irradiance.get_total_irradiance` on ten million float32
+values takes 380 ms with NumPy, 130 ms with PyTorch on the CPU and 70 ms on
+the GPU; on a hundred thousand values the GPU is no faster than NumPy.
 
 
 .. _array-libraries-mpp:

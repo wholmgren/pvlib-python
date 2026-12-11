@@ -21,8 +21,8 @@ import numpy as np
 import pandas as pd
 
 Supported = collections.namedtuple(
-    'Supported', 'arrays params name time one_d gradients',
-    defaults=({}, None, {}, (), True))
+    'Supported', 'arrays params name time one_d gradients float32',
+    defaults=({}, None, {}, (), True, True))
 Supported.__doc__ = """
 arrays : dict
     The array arguments, four values each. Time parameters hold numbers:
@@ -43,6 +43,14 @@ gradients : True or str
     test_array_api_gradients checks. A function that can't promise them
     gives the reason instead, and the user guide's Gradients section lists
     it.
+float32 : True or str
+    True, the default, promises that float32 inputs give float32 results
+    close to those of float64, which test_array_api_float32 checks. Libraries
+    for GPUs create float32 by default, and some GPUs have nothing else. A
+    function that loses too many digits in float32 gives the reason
+    instead, and the user guide's section on float32 lists it. Functions of
+    Unix seconds work in float64 whatever their data, so they aren't
+    checked.
 """
 
 KEEP = object()
@@ -131,7 +139,8 @@ SUPPORTED = {
     'pvsystem.i_from_v': Supported(
         {'voltage': [0., 10., 20., 0.], **DIODE}, name=None),
     'pvsystem.v_from_i': Supported(
-        {'current': [0., 2., 2.9, 0.], **DIODE}, name=None),
+        {'current': [0., 2., 2.9, 0.], **DIODE}, name=None,
+        float32='it subtracts two numbers that grow with resistance_shunt'),
     'inverter.pvwatts': Supported(
         {'pdc': [0., 50., 150., 260.]}, {'pdc0': 240.}, name=KEEP),
     'iam.ashrae': Supported({'aoi': [0., 30., 60., 95.]}),
@@ -185,6 +194,15 @@ ELSEWHERE = {
         'test_array_api_wavelength',
         'pvlib.spectrum.calc_spectral_mismatch_field'),
 }
+
+
+def unix_parameters(key):
+    """The parameters of the entry ``key`` that hold Unix seconds, which
+    are float64 whatever the dtype of the data."""
+    if key == 'tools.unix_to_doy':  # takes numbers only, so it has no time
+        return ('t',)
+    return tuple(k for k, kind in SUPPORTED[key].time.items()
+                 if kind == 'unix')
 
 
 def function(key):

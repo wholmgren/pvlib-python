@@ -81,6 +81,10 @@ than a first tier would need by itself.
    * - excluded values are kept out of the calculation, with ``where_safe``
      - 4
      - contributors
+   * - float32 accuracy is promised function by function; times need
+       float64 and raise without it
+     - 1
+     - users of GPUs, and of PyTorch and JAX with their default dtype
    * - pvlib has no solver of its own: functions that need SciPy's stay on
        NumPy
      - 3, 4
@@ -219,7 +223,8 @@ The standard leaves promotion between integer and floating point arrays
 unspecified (`type promotion
 <https://data-apis.org/array-api/latest/API_specification/type_promotion.html>`_),
 so converting first gives the same result on every library. float32 inputs
-stay float32, for users who want speed on a GPU.
+stay float32, for users who want speed on a GPU, and integers become
+float32 where there is no float64, see :ref:`array-design-float32`.
 
 **One device.** Arrays on different devices raise ``ValueError``, as the
 standard recommends (`device support
@@ -607,6 +612,102 @@ and `data-dependent output shapes
 <https://data-apis.org/array-api/latest/design_topics/data_dependent_output_shapes.html>`_,
 and JAX's `sharp bits
 <https://docs.jax.dev/en/latest/notebooks/Common_Gotchas_in_JAX.html>`_.
+
+
+.. _array-design-float32:
+
+Why float32 is promised function by function
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+"Any device" was first run on one late: the GPU of an Apple M3 laptop,
+through PyTorch. It has float32 only, which is also the default dtype of
+PyTorch and of JAX, so it tests the dtype rules as much as the device
+rules. Nothing in the public API or in those rules had to change. The run
+found three bugs and one function that float32 doesn't suit.
+
+**What worked.** 34 of the 39 test entries ran unchanged, on the GPU, agreeing
+with float64 on the CPU to 4e-6 or better, with finite gradients.
+
+**Times need float64, and now say so.** Solar position, the day of year
+from Unix seconds, and the soiling and snow time series functions can't run
+without float64. The rule stands: raising is better than a solar position
+that is minutes off. JAX without ``jax_enable_x64`` was checked for a way
+around it, since it turns a request for float64 into float32 with only a
+warning, and there is none: datetimes, integer seconds and float32 seconds
+all raise. The errors were PyTorch's own, or said only "must be float64".
+They now say to enable float64 in JAX, or to do the calculation on the CPU
+and move its result. ``_xa.has_float64`` asks the standard's inspection API
+(``__array_namespace_info__``), which reports float32 alone for both cases.
+
+The time series functions could run in float32 on times counted from the
+first one. That holds two years of minutes exactly but not three, so it
+would be a second rule with a limit of its own, and it is not done.
+
+**Bugs found.**
+
+- Integer inputs with no floating point input became float64, which fails
+  on the GPU. They become float32 where there is no float64.
+- :py:func:`~pvlib.pvsystem.v_from_i` kept an overflow out of its
+  derivatives with a limit written for float64. In float32 ``exp(89)``
+  overflows, so the gradients were NaN. The limit comes from
+  ``xp.finfo`` now.
+- The gradient tests ran in float64 only. They now run in float32 too, on
+  the CPU, where the overflow shows as well as on a GPU.
+
+**float32 accuracy differs by function.** Most models are a few
+multiplications and lose a digit or two. :py:func:`~pvlib.pvsystem.v_from_i`
+subtracts two numbers that grow with the shunt resistance,
+(I\ :sub:`L` + I\ :sub:`0` − I) R\ :sub:`sh` and a W, to get a voltage of
+tens of volts. In float32 its error on 200,000 random modules reached 0.2 V
+for shunt resistances of 1,000 to 100,000 ohm and 22 V for 100,000 to
+10,000,000 ohm, with no warning. pvlib before the port does the same for
+float32 NumPy inputs; GPU users would meet it far more often.
+
+So float32, like gradients, is a promise an entry in
+``tests/_supported_functions.py`` makes by default and can decline with a
+reason (``float32='...'``). A test compares float32 with float64 for every
+entry that promises it, with NumPy and with PyTorch, and the user guide
+lists those that decline. :py:func:`~pvlib.pvsystem.v_from_i` is the only
+one.
+
+It could be fixed. Since W e\ :sup:`W` equals the argument of W, the
+difference of the two large terms equals a log(W a / (I\ :sub:`0`
+R\ :sub:`sh`)), with no subtraction. That form is right to 1e-5 V in
+float32 for every shunt resistance, and in float64 it is closer to
+50-digit arithmetic than the present one (1e-14 V rather than 2e-8 V at
+100,000 to 10,000,000 ohm). It is not adopted here because it changes
+NumPy results, by up to 4e-8 V, and needs the present form where W
+underflows, at currents above the photocurrent. It is a change to propose
+upstream on its own.
+
+**Speed.** For :py:func:`~pvlib.irradiance.get_total_irradiance` on float32
+values:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 25 25 25
+
+   * - Values
+     - NumPy
+     - PyTorch, CPU
+     - PyTorch, GPU
+   * - 100,000
+     - 2.7 ms
+     - 1.0 ms
+     - 2.8 ms
+   * - 1,000,000
+     - 30 ms
+     - 11 ms
+     - 8.2 ms
+   * - 10,000,000
+     - 380 ms
+     - 130 ms
+     - 67 ms
+
+**What CI doesn't cover.** The float32 tests and the JAX tests without
+float64 run everywhere. The tests on Apple's GPU run only where PyTorch
+finds one, which CI runners don't have. CUDA GPUs and CuPy have not been
+run at all.
 
 
 .. _array-design-solvers:

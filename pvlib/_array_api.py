@@ -120,19 +120,54 @@ def asarrays(*xs, xp, unix=()):
               and not isinstance(x, np.generic)]
     floats = [x for i, x in arrays
               if i not in unix and xp.isdtype(x.dtype, 'real floating')]
-    dtype = xp.result_type(*floats) if floats else xp.float64
     device = common_device([x for _, x in arrays])
+    if floats:
+        dtype = xp.result_type(*floats)
+    else:
+        dtype = xp.float64 if has_float64(xp, device) else xp.float32
     return tuple(None if x is None else
-                 xp.asarray(x, dtype=xp.float64 if i in unix else dtype,
-                            device=device)
+                 _as_float64(x, xp, device) if i in unix else
+                 xp.asarray(x, dtype=dtype, device=device)
                  for i, x in enumerate(xs))
+
+
+_NEEDS_FLOAT64 = (
+    'float32 resolves Unix seconds only to 128 s. If the library creates '
+    "float32 by default, ask for float64 (JAX: jax.config.update("
+    "'jax_enable_x64', True)). On a device without float64, such as "
+    "Apple's GPU, do this calculation on the CPU and move its result to "
+    'the device.')
 
 
 def _check_unix(x, xp):
     if (is_array_api_obj(x) and xp.isdtype(x.dtype, 'real floating')
             and x.dtype != xp.float64):
         raise TypeError(f'Unix seconds must be float64, not {x.dtype}: '
-                        'float32 resolves them only to 128 s')
+                        + _NEEDS_FLOAT64)
+
+
+def has_float64(xp, device=None):
+    """
+    Whether ``xp`` has float64 on ``device``. JAX has it only with
+    ``jax_enable_x64``, and PyTorch doesn't on Apple's GPU. Asked of the
+    standard's inspection API; True for a library without one.
+    """
+    info = getattr(xp, '__array_namespace_info__', None)
+    if info is None:
+        return True
+    return 'float64' in info().dtypes(device=device, kind='real floating')
+
+
+def _as_float64(x, xp, device):
+    """
+    ``x`` as a float64 array of ``xp`` on ``device``, for Unix seconds.
+    ``TypeError`` if there is no float64 there, rather than the float32
+    that JAX would give with a warning.
+    """
+    if not has_float64(xp, device):
+        raise TypeError("Unix seconds must be float64, which isn't "
+                        'available for these arrays: ' + _NEEDS_FLOAT64)
+    return xp.asarray(x, dtype=xp.float64, device=device)
 
 
 def common_device(arrays):
@@ -302,7 +337,7 @@ def _timedelta_to_seconds(x):
     return x
 
 
-def _times_follow_data(arguments, times):
+def _times_follow_data(arguments, times, unix=()):
     """
     Move the ``times`` arguments, converted from datetimes to NumPy arrays on
     the CPU, to the library and device of the other array arguments, so
@@ -317,7 +352,10 @@ def _times_follow_data(arguments, times):
     device = common_device(others)
     for k in times:
         if isinstance(arguments[k], np.ndarray):
-            arguments[k] = xp.asarray(arguments[k], device=device)
+            if arguments[k].dtype == np.float64 and k in unix:
+                arguments[k] = _as_float64(arguments[k], xp, device)
+            else:
+                arguments[k] = xp.asarray(arguments[k], device=device)
 
 
 # --- time inside the core ---------------------------------------------------
@@ -839,7 +877,7 @@ def labeled_io(name=_INFER, arrays=(), time=None, timedelta=(),
 
         def call_core(arguments, times):
             if times:
-                _times_follow_data(arguments, times)
+                _times_follow_data(arguments, times, unix)
             xp = _convert_arrays(arguments, arrays, unix)
             return func(**arguments, xp=xp)
 

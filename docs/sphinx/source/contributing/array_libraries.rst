@@ -235,6 +235,35 @@ section of the user guide, which a test checks. Prefer the fix: a function
 without gradients takes them from every model that calls it.
 
 
+.. _array-libraries-float32-core:
+
+float32
+~~~~~~~
+
+PyTorch and JAX create float32 arrays by default, and some GPUs have no
+float64. Each supported function promises, by default, that float32 inputs
+give float32 results close to those of float64.
+(:ref:`why <array-design-float32>`)
+
+As for gradients, the function's entry in ``SUPPORTED`` is the test. Two
+things break in float32 that work in float64:
+
+- **limits written for float64.** ``exp`` overflows above 88, not 709, and
+  the smallest number is 1e-38. Take a limit from ``xp.finfo(x.dtype)``, as
+  ``pvlib.singlediode._lambertw_v_from_i`` does;
+- **differences of large numbers.** Subtracting two numbers a thousand
+  times larger than their difference leaves float32 four digits. Put such
+  a case in the entry, and rearrange the formula if you can.
+
+If the function can't keep its digits, say so in its entry
+(``float32='...'``) and name it in the user guide's section on float32,
+which a test checks.
+
+Don't create float64 arrays in a core (``xp.asarray(x, dtype=xp.float64)``):
+use the dtype of an argument. Only Unix seconds are float64, and the
+boundary converts those.
+
+
 .. _array-libraries-time:
 
 Time
@@ -297,6 +326,9 @@ through:
 - ``tests/test_array_api_gradients.py``: gradients with PyTorch and JAX,
   which must be finite wherever the arguments are, unless the entry gives a
   reason in ``gradients``, see :ref:`array-libraries-gradients`;
+- ``tests/test_array_api_float32.py``: float32 inputs, which must give
+  float32 results within 5e-5 of those of float64, unless the entry gives
+  a reason in ``float32``, see :ref:`array-libraries-float32-core`;
 - ``tests/test_array_api_vs_main.py``: the same calls with Python, NumPy and
   pandas inputs must give what pvlib gave before the port. After adding an
   entry, record those results again with ``tests/_make_array_api_golden.py``,
@@ -376,6 +408,8 @@ Helper reference
 .. autofunction:: where_safe
 
 .. autofunction:: maybe_any
+
+.. autofunction:: has_float64
 
 .. autofunction:: errstate
 
