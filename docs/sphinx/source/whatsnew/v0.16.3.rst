@@ -41,9 +41,14 @@ Requirements
 
 Maintenance
 ~~~~~~~~~~~
+* Automatically close pull requests from new contributors unless a
+  maintainer has assigned the linked issue to them. See
+  :ref:`getting-assigned`. (:pull:`XXXX`)
 
 
 Contributors
 ~~~~~~~~~~~~
 * Hunter Sandoval (:ghuser:`HunterSandoval`)
 * :ghuser:`musaaak`
+* Will Holmgren (:ghuser:`wholmgren`)
+

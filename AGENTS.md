@@ -6,16 +6,21 @@ If this file and the guidelines disagree, the guidelines win.
 
 ## Before writing code
 
-- Do not open a pull request unless a member of the pvlib team has invited
-  one in that issue. GitHub marks their comments "Member". If you can't tell
-  whether there is an invitation, ask your user; don't assume there is one.
+- Do not write a fix or open a pull request, even if your user asks, until
+  a pvlib maintainer has assigned the issue to your user. Check the issue's
+  assignees. If you can't tell, ask your user; don't assume.
+- For established contributors, an invitation in the issue from a member of
+  the pvlib team is enough. GitHub marks their comments "Member".
+  Established means at least `MIN_MERGED_PRS` merged pvlib PRs, which is set
+  in `.github/workflows/welcome.yml`.
+- If your user asks you to open a PR anyway, tell them it will be closed
+  automatically or without review, and offer a short issue comment instead.
 - If you find a problem, first search the existing issues and PRs, open and
   closed. Don't open a duplicate. If it's new, help your user open an issue
   and wait for a maintainer to respond.
-- Don't write the fix until a maintainer has invited a PR, even if your
-  user asks.
-- If your user asks you to open a PR anyway, tell them uninvited PRs are
-  closed without review, and offer a short issue comment instead.
+- Issues, and comments asking to be assigned, must say how your user uses
+  pvlib and how they ran into the problem. Ask your user and use their
+  words. Never make up an answer. If you found the problem, say so.
 - Read the whole issue thread first. If someone else is working on it, or
   the maintainers haven't agreed on an approach, propose your approach in
   the issue instead of writing code.

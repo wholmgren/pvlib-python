@@ -15,6 +15,8 @@ process. Here's an outline of the process:
 #. Create a GitHub issue and get initial feedback from users and
    maintainers. If the issue is a bug report, please include the
    code needed to reproduce the problem.
+#. If you are a new contributor, wait for a maintainer to assign the issue to
+   you. See :ref:`getting-assigned`.
 #. Obtain the latest version of pvlib-python: Fork the pvlib-python
    project to your GitHub account, ``git clone`` your fork to your computer.
 #. Make some or all of your changes/additions and ``git commit`` them to
@@ -94,7 +96,10 @@ the higher-level API!
 When should I submit a pull request?
 ------------------------------------
 
-The short answer: anytime.
+If you are a new contributor: after a maintainer has assigned the issue to
+you. See :ref:`getting-assigned`.
+
+Otherwise, the short answer: anytime.
 
 The long answer: it depends. If in doubt, go ahead and submit. You do
 not need to make all of your changes before creating a pull request.

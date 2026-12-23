@@ -21,6 +21,9 @@ following these core guidelines is essential:
 
 * Pull requests (PRs) should address one or more open issues. Context should
   be provided, e.g. a link to the relevant discussion.
+* If you are a new contributor, we only accept PRs for issues that a
+  maintainer has assigned to you. Other PRs are closed automatically. See
+  :ref:`getting-assigned`.
 * GSoC: For Google Summer of Code, we invite applications only from those with
   PV modeling experience and who are motivated to join the pvlib maintenance
   team.
@@ -33,16 +36,34 @@ following these core guidelines is essential:
   contributing guidelines.
 
 
+.. _getting-assigned:
+
+Getting an issue assigned to you
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Comment on the issue, or open a new one, and tell us in your own words:
+
+* How do you use pvlib?
+* How did you run into this problem, or why do you need this feature?
+
+If a maintainer agrees that a PR is the right next step, they will assign the
+issue to you. Include ``Closes #`` and the issue number in the PR description
+so that GitHub links the two. If your PR was closed before the issue was
+assigned to you, a maintainer can reopen it.
+
+Once you have a few merged PRs, you no longer need to be assigned.
+
+
 .. _guidance-for-using-ai:
 
 Guidance for using AI
 ~~~~~~~~~~~~~~~~~~~~~
 If you are using AI, these rules are mandatory:
 
-* If your AI finds an issue, open an issue and wait for a maintainer to
-  invite a PR. We will close PRs that are not invited.
+* If your AI finds an issue, open an issue, say that AI found it, and wait
+  for a maintainer to assign it to you or, if you are an established
+  contributor, to invite a PR. We will close other PRs.
 * Many issues identified by AI are not meaningful. Don't take offense if we
-  close the issue without inviting a PR.
+  close the issue without accepting a PR.
 * Your PR must include the checklist.
 * You must edit your PR comments. We will close PRs that use multiple
   paragraphs to explain what you are doing. You didn't take time to edit,

@@ -1,11 +1,100 @@
-name: Welcome First-Time Contributor
+name: New Contributor Pull Requests
 
 on:
   pull_request_target:
     types: opened
 
 jobs:
+  # Close pull requests from new contributors unless a maintainer has assigned
+  # the linked issue to them. Runs only when a pull request is first opened, so
+  # one that a maintainer reopens stays open. Never check out or run code from
+  # the pull request here: pull_request_target has a write token.
+  gate:
+    if: github.repository == 'pvlib/pvlib-python'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: read
+      pull-requests: write
+    outputs:
+      closed: ${{ steps.gate.outputs.closed }}
+    steps:
+      - id: gate
+        uses: actions/github-script@v9
+        with:
+          script: |
+            // Contributors with at least this many merged pull requests are
+            // exempt.
+            const MIN_MERGED_PRS = 2;
+
+            const pr = context.payload.pull_request;
+            const author = pr.user.login;
+            const { owner, repo } = context.repo;
+
+            const TEAM = ["OWNER", "MEMBER", "COLLABORATOR"];
+            if (TEAM.includes(pr.author_association) || pr.user.type === "Bot") {
+              return;
+            }
+
+            const merged = await github.graphql(
+              `query($q: String!) {
+                search(query: $q, type: ISSUE, first: 1) { issueCount }
+              }`,
+              { q: `repo:${owner}/${repo} is:pr is:merged author:${author}` });
+            if (merged.search.issueCount >= MIN_MERGED_PRS) {
+              return;
+            }
+
+            // GitHub links "Closes #123" shortly after the pull request is
+            // opened, so retry for up to 50 seconds.
+            let issues = [];
+            for (let i = 0; i < 6 && issues.length === 0; i++) {
+              if (i > 0) {
+                await new Promise((resolve) => setTimeout(resolve, 10000));
+              }
+              const linked = await github.graphql(
+                `query($owner: String!, $repo: String!, $number: Int!) {
+                  repository(owner: $owner, name: $repo) {
+                    pullRequest(number: $number) {
+                      closingIssuesReferences(first: 10) {
+                        nodes { assignees(first: 10) { nodes { login } } }
+                      }
+                    }
+                  }
+                }`,
+                { owner, repo, number: pr.number });
+              issues = linked.repository.pullRequest.closingIssuesReferences.nodes;
+            }
+            if (issues.some((issue) =>
+              issue.assignees.nodes.some((user) => user.login === author))) {
+              return;
+            }
+
+            await github.rest.issues.createComment({
+              owner, repo, issue_number: pr.number,
+              body: [
+                "Thanks for your interest in pvlib. This pull request was " +
+                "closed automatically: until you have " + MIN_MERGED_PRS +
+                " merged pull requests, we only accept pull requests for " +
+                "issues that a maintainer has assigned to you.",
+                "To be considered, comment on the issue, or open one, and " +
+                "tell us in your own words how you use pvlib and how you ran " +
+                "into the problem. If a maintainer assigns the issue to you, " +
+                "they can also reopen this pull request.",
+                "If the issue is already assigned to you, add `Closes #` and " +
+                "the issue number to the description above, then leave a " +
+                "comment here. See the [contributing guidelines]" +
+                "(https://pvlib-python.readthedocs.io/en/latest/contributing/" +
+                "introduction_to_contributing.html) for details.",
+              ].join("\n\n"),
+            });
+            await github.rest.pulls.update({
+              owner, repo, pull_number: pr.number, state: "closed",
+            });
+            core.setOutput("closed", "true");
+
   welcome:
+    needs: gate
+    if: needs.gate.outputs.closed != 'true'
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write
@@ -18,7 +107,7 @@ jobs:
             Thanks for opening your first pull request! We appreciate your
             contribution. Please ensure you have reviewed and understood the
             [contributing guidelines](https://pvlib-python.readthedocs.io/en/latest/contributing/index.html).
-            
+
             If AI is used for any portion of this PR, you must vet the content
             for technical accuracy.
 

@@ -4,6 +4,9 @@ about: Create a report to help us improve
 
 ---
 
+**How do you use pvlib, and how did you run into this?**
+In your own words: what you use pvlib for, and what you were doing when you hit this problem. If AI or a code review found it, say so.
+
 **Describe the bug**
 A clear and concise description of what the bug is.
 
