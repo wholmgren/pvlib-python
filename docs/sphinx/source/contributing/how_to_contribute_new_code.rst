@@ -99,7 +99,8 @@ When should I submit a pull request?
 If you are a new contributor: after a maintainer has assigned the issue to
 you. See :ref:`getting-assigned`.
 
-Otherwise, the short answer: anytime.
+Otherwise, the short answer: anytime. If you use AI, see
+:ref:`guidance-for-using-ai` first.
 
 The long answer: it depends. If in doubt, go ahead and submit. You do
 not need to make all of your changes before creating a pull request.

@@ -7,8 +7,8 @@ body:
       label: How do you use pvlib, and why do you need this?
       description: >-
         In your own words. What do you use pvlib for, and what would this
-        feature let you do? We close requests that don't come from someone's
-        own use of pvlib.
+        feature let you do? If you don't use pvlib, tell us about your
+        background in solar energy.
     validations:
       required: true
   - type: textarea

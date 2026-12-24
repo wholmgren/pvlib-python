@@ -40,10 +40,12 @@ following these core guidelines is essential:
 
 Reporting issues
 ~~~~~~~~~~~~~~~~
-Report problems that affect your own use of pvlib, one at a time, and tell us
-in your own words what you use pvlib for. It's fine to use AI to find or
-diagnose the problem. Unless you are an established contributor, we close
-reports that don't come from your own use of pvlib. We do this even if the
+Report one problem at a time, and tell us in your own words how you use pvlib
+and how the problem affects you. It's fine to use AI to find or diagnose the
+problem.
+
+Unless you are an established contributor, we only take reports from people who
+use pvlib or have a background in solar energy. We close others even if the
 problem is real, because we don't have time to review them.
 
 
@@ -54,14 +56,14 @@ Getting an issue assigned to you
 Comment on the issue, or :ref:`open a new one <reporting-issues>`, and tell us
 in your own words:
 
-* How do you use pvlib?
+* How do you use pvlib, or what is your background in solar energy?
 * How does this problem affect you, or why do you need this feature?
 
-We assign issues to people who use pvlib or know the subject. Reporting a valid
-bug is not enough. If a maintainer assigns the issue to you, include
-``Closes #`` and the issue number in the PR description so that GitHub links
-the two. If your PR was closed before the issue was assigned to you, a
-maintainer can reopen it.
+We assign issues to people who use pvlib or have a background in solar energy.
+Reporting a valid bug is not enough. If a maintainer assigns the issue to you,
+include ``Closes #`` and the issue number in the PR description so that GitHub
+links the two. If your PR was closed before the issue was assigned to you, ask
+a maintainer to reopen it or open a new one.
 
 Once you have a few merged PRs, you no longer need to be assigned.
 
@@ -73,8 +75,7 @@ Guidance for using AI
 You can use AI however you like in your own copy of pvlib. If you are using AI
 for something you send to us, these rules are mandatory:
 
-* If you don't use pvlib yourself, don't use AI to look for problems to
-  report. See :ref:`reporting-issues`.
+* Read :ref:`reporting-issues` before you report a problem that AI found.
 * Unless you are a maintainer, don't open a PR until a maintainer has assigned
   the issue to you or, if you are an established contributor, invited a PR. We
   will close other PRs.
@@ -97,15 +98,14 @@ pvlib-python, git, or Python:
 
 * Ask and answer `pvlib questions on StackOverflow <http://stackoverflow.com/questions/tagged/pvlib>`_
   and participate in discussions in the `pvlib-python google group <https://groups.google.com/forum/#!forum/pvlib-python>`_.
-* Make `GitHub issues <https://github.com/pvlib/pvlib-python/issues>`_
-  and contribute to the conversations about how to resolve them.
+* Report problems that you run into. See :ref:`reporting-issues`.
 * Read issues and pull requests that other people created and
   contribute to the conversation about how to resolve them.
   Look for issues tagged with
-  `good first issue <https://github.com/pvlib/pvlib-python/labels/good%20first%20issue>`_,
-  `easy <https://github.com/pvlib/pvlib-python/labels/easy>`_,
+  `easy <https://github.com/pvlib/pvlib-python/labels/easy>`_
   or `help wanted <https://github.com/pvlib/pvlib-python/labels/help%20wanted>`_.
-* Improve the documentation and the unit tests.
+* Improve the documentation and the unit tests. See :ref:`getting-assigned`
+  first.
 * Improve the Example Gallery or add new examples that
   demonstrate how to use pvlib-python in your area of expertise.
 * Tell your friends and colleagues about pvlib-python.

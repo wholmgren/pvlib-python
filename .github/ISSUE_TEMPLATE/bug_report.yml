@@ -1,19 +1,20 @@
 name: Bug report
-description: Report a problem that affects your use of pvlib
+description: Report a problem with pvlib or its documentation
 body:
   - type: markdown
     attributes:
       value: >-
-        Only report problems that affect your own use of pvlib. It's fine to
-        use AI to find or diagnose them. We close reports from people who
-        don't use pvlib, even if the problem is real.
+        We only take reports from people who use pvlib or have a background in
+        solar energy. We close others, even if the problem is real. It's fine
+        to use AI to find or diagnose the problem.
   - type: textarea
     id: usage
     attributes:
       label: How do you use pvlib, and how does this affect you?
       description: >-
         In your own words. What do you use pvlib for, and what were you
-        working on when this came up?
+        working on when this came up? If you don't use pvlib, tell us about
+        your background in solar energy.
     validations:
       required: true
   - type: textarea
@@ -27,7 +28,7 @@ body:
     id: reproduce
     attributes:
       label: To reproduce
-      description: The shortest code that shows the problem, and the full error message if there is one.
+      description: The shortest code that shows the problem, and the full error message if there is one. For a documentation problem, link to the page instead.
     validations:
       required: true
   - type: textarea
@@ -38,8 +39,6 @@ body:
         - ``pvlib.__version__``:
         - ``pandas.__version__``:
         - python:
-    validations:
-      required: true
   - type: textarea
     id: context
     attributes:

@@ -56,13 +56,20 @@ jobs:
                   repository(owner: $owner, name: $repo) {
                     pullRequest(number: $number) {
                       closingIssuesReferences(first: 10) {
-                        nodes { assignees(first: 10) { nodes { login } } }
+                        nodes {
+                          repository { nameWithOwner }
+                          assignees(first: 10) { nodes { login } }
+                        }
                       }
                     }
                   }
                 }`,
                 { owner, repo, number: pr.number });
-              issues = linked.repository.pullRequest.closingIssuesReferences.nodes;
+              // Ignore issues in other repositories, where the author may be
+              // able to assign themselves.
+              issues = linked.repository.pullRequest.closingIssuesReferences.nodes
+                .filter((issue) =>
+                  issue?.repository.nameWithOwner === `${owner}/${repo}`);
             }
             if (issues.some((issue) =>
               issue.assignees.nodes.some((user) => user.login === author))) {
@@ -76,10 +83,11 @@ jobs:
                 "closed automatically: until you have " + MIN_MERGED_PRS +
                 " merged pull requests, we only accept pull requests for " +
                 "issues that a maintainer has assigned to you.",
-                "If this problem affects your own use of pvlib, comment on " +
-                "the issue, or open one, and tell us in your own words what " +
-                "you use pvlib for. If a maintainer assigns the issue to " +
-                "you, they can also reopen this pull request.",
+                "To be considered, comment on the issue, or open one, and " +
+                "tell us in your own words how you use pvlib and how this " +
+                "problem affects you. If a maintainer assigns the issue to " +
+                "you, they can reopen this pull request, or you can open a " +
+                "new one.",
                 "If the issue is already assigned to you, add `Closes #` and " +
                 "the issue number to the description above, then leave a " +
                 "comment here. See the [contributing guidelines]" +
