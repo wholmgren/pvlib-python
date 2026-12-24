@@ -44,8 +44,8 @@ Maintenance
 * Automatically close pull requests from new contributors unless a
   maintainer has assigned the linked issue to them. See
   :ref:`getting-assigned`. (:pull:`XXXX`)
-* Only accept reports of problems that people ran into while using pvlib. See
-  :ref:`reporting-issues`. (:pull:`XXXX`)
+* Only accept reports of problems that affect the reporter's own use of pvlib.
+  See :ref:`reporting-issues`. (:pull:`XXXX`)
 
 
 Contributors

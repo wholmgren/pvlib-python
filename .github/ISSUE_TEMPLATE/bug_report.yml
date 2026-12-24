@@ -1,19 +1,19 @@
 name: Bug report
-description: Report a problem you ran into while using pvlib
+description: Report a problem that affects your use of pvlib
 body:
   - type: markdown
     attributes:
       value: >-
-        Only report problems that you ran into while using pvlib. We close
-        reports of problems found by AI or by reading through the code, even
-        if the problem is real.
+        Only report problems that affect your own use of pvlib. It's fine to
+        use AI to find or diagnose them. We close reports from people who
+        don't use pvlib, even if the problem is real.
   - type: textarea
     id: usage
     attributes:
-      label: How do you use pvlib, and how did you run into this?
+      label: How do you use pvlib, and how does this affect you?
       description: >-
         In your own words. What do you use pvlib for, and what were you
-        working on when you hit this problem?
+        working on when this came up?
     validations:
       required: true
   - type: textarea

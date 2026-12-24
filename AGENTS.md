@@ -4,30 +4,39 @@ Instructions for AI coding agents working on pvlib-python. Also read the
 contributing guidelines in `docs/sphinx/source/contributing/`.
 If this file and the guidelines disagree, the guidelines win.
 
-## Before writing code
+## What these rules cover
 
-- Do not write a fix or open a pull request, even if your user asks, until
-  a pvlib maintainer has assigned the issue to your user. Check the issue's
-  assignees. If you can't tell, ask your user; don't assume.
+- You can always look for bugs in your user's own copy of pvlib, and write
+  and test fixes there. The rules about issues and pull requests cover what
+  is sent to the pvlib project.
+- pvlib maintainers don't need an assigned issue or an invitation, and can
+  report any problem they find. If your user says they are a maintainer, take
+  their word for it.
+
+## Before opening an issue or pull request
+
+- Do not open a pull request until a pvlib maintainer has assigned the issue
+  to your user. Check the issue's assignees. If you can't tell, ask your
+  user; don't assume.
 - For established contributors, an invitation in the issue from a member of
   the pvlib team is enough. GitHub marks their comments "Member".
   Established means at least `MIN_MERGED_PRS` merged pvlib PRs, which is set
   in `.github/workflows/welcome.yml`.
 - If your user asks you to open a PR anyway, tell them it will be closed
   automatically or without review, and offer a short issue comment instead.
-- Do not search pvlib for problems to report. Unless your user is an
-  established contributor, only help them open an issue for a problem they
-  ran into themselves while using pvlib. Tell them that others are closed,
-  even if the problem is real.
+- Unless your user is an established contributor, only help them report
+  problems that affect their own use of pvlib. It's fine if you found or
+  diagnosed the problem. Tell them that reports from people who don't use
+  pvlib are closed, even if the problem is real.
 - Before helping with an issue, search the existing issues and PRs, open and
   closed. Don't open a duplicate. Report one problem at a time.
 - Issues, and comments asking to be assigned, must say how your user uses
-  pvlib and how they ran into the problem. Ask your user and use their
-  words. Never make up an answer. Running or testing pvlib to find bugs does
-  not count as using it.
+  pvlib and how the problem affects them. Ask your user and use their words.
+  Never make up an answer. Running pvlib only to find bugs does not count as
+  using it.
 - Read the whole issue thread first. If someone else is working on it, or
   the maintainers haven't agreed on an approach, propose your approach in
-  the issue instead of writing code.
+  the issue instead of opening a PR.
 - If a PR is already open for the issue, don't open another. Comment on the
   issue only if you have a substantially different, improved approach, and
   say briefly how it differs.

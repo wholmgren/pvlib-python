@@ -20,11 +20,11 @@ jobs:
             const issue = { ...context.repo, issue_number: context.issue.number };
             await github.rest.issues.createComment({
               ...issue,
-              body: "Thanks, but we only take reports of problems that people " +
-                "ran into while using pvlib. We close others even if the " +
-                "problem is real, because we don't have time to review them. " +
-                "If you did run into this in your own work, tell us in your " +
-                "own words what you were doing and we can reopen it. See the " +
+              body: "Thanks, but we only take reports from people who use " +
+                "pvlib themselves. We close others even if the problem is " +
+                "real, because we don't have time to review them. If you do " +
+                "use pvlib, tell us in your own words what for and how this " +
+                "affects you, and we can reopen it. See the " +
                 "[contributing guidelines](https://pvlib-python.readthedocs.io" +
                 "/en/latest/contributing/introduction_to_contributing.html).",
             });
