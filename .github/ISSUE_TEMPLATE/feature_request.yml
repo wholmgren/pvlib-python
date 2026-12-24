@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest something that would help your work with pvlib
+body:
+  - type: textarea
+    id: usage
+    attributes:
+      label: How do you use pvlib, and why do you need this?
+      description: >-
+        In your own words. What do you use pvlib for, and what would this
+        feature let you do? We close requests that don't come from someone's
+        own use of pvlib.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Describe the solution you'd like
+      description: Include references for any new model.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Describe alternatives you've considered
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context

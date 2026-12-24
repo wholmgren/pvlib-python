@@ -76,10 +76,11 @@ jobs:
                 "closed automatically: until you have " + MIN_MERGED_PRS +
                 " merged pull requests, we only accept pull requests for " +
                 "issues that a maintainer has assigned to you.",
-                "To be considered, comment on the issue, or open one, and " +
-                "tell us in your own words how you use pvlib and how you ran " +
-                "into the problem. If a maintainer assigns the issue to you, " +
-                "they can also reopen this pull request.",
+                "If you ran into this problem while using pvlib, comment on " +
+                "the issue, or open one, and tell us in your own words what " +
+                "you were doing. If a maintainer assigns the issue to you, " +
+                "they can also reopen this pull request. We close reports of " +
+                "problems found by AI or by reading through the code.",
                 "If the issue is already assigned to you, add `Closes #` and " +
                 "the issue number to the description above, then leave a " +
                 "comment here. See the [contributing guidelines]" +

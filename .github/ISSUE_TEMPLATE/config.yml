@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Usage question (Stack Overflow)
+    url: https://stackoverflow.com/questions/tagged/pvlib
+    about: Ask how to do something with pvlib, using the pvlib tag.
+  - name: General discussion (Google group)
+    url: https://groups.google.com/forum/#!forum/pvlib-python
+    about: Discuss topics of interest to the pvlib-python community.

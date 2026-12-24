@@ -1,0 +1,33 @@
+name: Close Reports Not From Use
+
+on:
+  issues:
+    types: labeled
+
+jobs:
+  # Lets anyone with triage access close a report by adding one label.
+  close:
+    if: >-
+      github.repository == 'pvlib/pvlib-python' &&
+      github.event.label.name == 'not from use'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/github-script@v9
+        with:
+          script: |
+            const issue = { ...context.repo, issue_number: context.issue.number };
+            await github.rest.issues.createComment({
+              ...issue,
+              body: "Thanks, but we only take reports of problems that people " +
+                "ran into while using pvlib. We close others even if the " +
+                "problem is real, because we don't have time to review them. " +
+                "If you did run into this in your own work, tell us in your " +
+                "own words what you were doing and we can reopen it. See the " +
+                "[contributing guidelines](https://pvlib-python.readthedocs.io" +
+                "/en/latest/contributing/introduction_to_contributing.html).",
+            });
+            await github.rest.issues.update({
+              ...issue, state: "closed", state_reason: "not_planned",
+            });

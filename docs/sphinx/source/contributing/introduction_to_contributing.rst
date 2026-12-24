@@ -36,19 +36,32 @@ following these core guidelines is essential:
   contributing guidelines.
 
 
+.. _reporting-issues:
+
+Reporting issues
+~~~~~~~~~~~~~~~~
+Report problems that you ran into while using pvlib, one at a time, and tell
+us in your own words what you were doing. Unless you are an established
+contributor, we close reports of problems found by AI or by reading through
+the code. We do this even if the problem is real, because we don't have time
+to review them.
+
+
 .. _getting-assigned:
 
 Getting an issue assigned to you
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Comment on the issue, or open a new one, and tell us in your own words:
+Comment on the issue, or :ref:`open a new one <reporting-issues>`, and tell us
+in your own words:
 
 * How do you use pvlib?
 * How did you run into this problem, or why do you need this feature?
 
-If a maintainer agrees that a PR is the right next step, they will assign the
-issue to you. Include ``Closes #`` and the issue number in the PR description
-so that GitHub links the two. If your PR was closed before the issue was
-assigned to you, a maintainer can reopen it.
+We assign issues to people who use pvlib or know the subject. Reporting a valid
+bug is not enough. If a maintainer assigns the issue to you, include
+``Closes #`` and the issue number in the PR description so that GitHub links
+the two. If your PR was closed before the issue was assigned to you, a
+maintainer can reopen it.
 
 Once you have a few merged PRs, you no longer need to be assigned.
 
@@ -59,11 +72,10 @@ Guidance for using AI
 ~~~~~~~~~~~~~~~~~~~~~
 If you are using AI, these rules are mandatory:
 
-* If your AI finds an issue, open an issue, say that AI found it, and wait
-  for a maintainer to assign it to you or, if you are an established
-  contributor, to invite a PR. We will close other PRs.
-* Many issues identified by AI are not meaningful. Don't take offense if we
-  close the issue without accepting a PR.
+* Don't use AI to search pvlib for problems to report. See
+  :ref:`reporting-issues`.
+* Don't open a PR until a maintainer has assigned the issue to you or, if you
+  are an established contributor, invited a PR. We will close other PRs.
 * Your PR must include the checklist.
 * You must edit your PR comments. We will close PRs that use multiple
   paragraphs to explain what you are doing. You didn't take time to edit,

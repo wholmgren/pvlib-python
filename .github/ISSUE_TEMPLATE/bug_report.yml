@@ -1,0 +1,47 @@
+name: Bug report
+description: Report a problem you ran into while using pvlib
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Only report problems that you ran into while using pvlib. We close
+        reports of problems found by AI or by reading through the code, even
+        if the problem is real.
+  - type: textarea
+    id: usage
+    attributes:
+      label: How do you use pvlib, and how did you run into this?
+      description: >-
+        In your own words. What do you use pvlib for, and what were you
+        working on when you hit this problem?
+    validations:
+      required: true
+  - type: textarea
+    id: bug
+    attributes:
+      label: Describe the bug
+      description: What happened, and what did you expect to happen? Keep it short.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: To reproduce
+      description: The shortest code that shows the problem, and the full error message if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      value: |
+        - ``pvlib.__version__``:
+        - ``pandas.__version__``:
+        - python:
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Anything else that helps, such as screenshots.

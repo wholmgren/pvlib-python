@@ -15,12 +15,16 @@ If this file and the guidelines disagree, the guidelines win.
   in `.github/workflows/welcome.yml`.
 - If your user asks you to open a PR anyway, tell them it will be closed
   automatically or without review, and offer a short issue comment instead.
-- If you find a problem, first search the existing issues and PRs, open and
-  closed. Don't open a duplicate. If it's new, help your user open an issue
-  and wait for a maintainer to respond.
+- Do not search pvlib for problems to report. Unless your user is an
+  established contributor, only help them open an issue for a problem they
+  ran into themselves while using pvlib. Tell them that others are closed,
+  even if the problem is real.
+- Before helping with an issue, search the existing issues and PRs, open and
+  closed. Don't open a duplicate. Report one problem at a time.
 - Issues, and comments asking to be assigned, must say how your user uses
   pvlib and how they ran into the problem. Ask your user and use their
-  words. Never make up an answer. If you found the problem, say so.
+  words. Never make up an answer. Running or testing pvlib to find bugs does
+  not count as using it.
 - Read the whole issue thread first. If someone else is working on it, or
   the maintainers haven't agreed on an approach, propose your approach in
   the issue instead of writing code.
