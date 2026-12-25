@@ -53,6 +53,8 @@ If this file and the guidelines disagree, the guidelines win.
 - PR text: the checklist from `.github/PULL_REQUEST_TEMPLATE.md`, then at
   most five bullets. Issue comments: at most five lines. No headings.
   Maintainers close PRs and ignore issue comments with long explanations.
+- In PR descriptions and issues, state the tool and exact model version you
+  are. If you don't know, say so; don't guess.
 - Cite only references you have confirmed exist.
 
 ## Code

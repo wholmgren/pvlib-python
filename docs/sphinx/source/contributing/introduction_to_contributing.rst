@@ -79,6 +79,7 @@ for something you send to us, these rules are mandatory:
 * Unless you are a maintainer, don't open a PR until a maintainer has assigned
   the issue to you or, if you are an established contributor, invited a PR. We
   will close other PRs.
+* State the AI tool and exact model version you used in every issue and PR.
 * Your PR must include the checklist.
 * You must edit your PR comments. We will close PRs that use multiple
   paragraphs to explain what you are doing. You didn't take time to edit,

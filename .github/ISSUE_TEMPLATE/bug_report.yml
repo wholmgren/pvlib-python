@@ -39,6 +39,16 @@ body:
         - ``pvlib.__version__``:
         - ``pandas.__version__``:
         - python:
+  - type: input
+    id: ai
+    attributes:
+      label: AI tool and exact model version used
+      description: >-
+        Include any AI that found the problem or helped write this. Give the
+        full version, not just "Claude" or "ChatGPT". Write "none" if you
+        didn't use AI.
+    validations:
+      required: true
   - type: textarea
     id: context
     attributes:
