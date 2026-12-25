@@ -45,7 +45,8 @@ Maintenance
   maintainer has assigned the linked issue to them. See
   :ref:`getting-assigned`. (:pull:`XXXX`)
 * Only accept issue reports from people who use pvlib or have a background in
-  solar energy. See :ref:`reporting-issues`. (:pull:`XXXX`)
+  solar energy, and only for bugs that matter for PV modeling. See
+  :ref:`reporting-issues`. (:pull:`XXXX`)
 * Ask people to name the AI tool and model they used, and to mark comments
   that AI wrote. See :ref:`guidance-for-using-ai`. (:pull:`XXXX`)
 

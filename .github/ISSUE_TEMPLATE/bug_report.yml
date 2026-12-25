@@ -21,14 +21,16 @@ body:
     id: bug
     attributes:
       label: Describe the bug
-      description: What happened, and what did you expect to happen? Keep it short.
+      description: >-
+        What happened, and what did you expect to happen? Which PV modeling
+        calculation fails or gives a wrong result? Keep it short.
     validations:
       required: true
   - type: textarea
     id: reproduce
     attributes:
       label: To reproduce
-      description: The shortest code that shows the problem, and the full error message if there is one. For a documentation problem, link to the page instead.
+      description: The shortest code that shows the problem with realistic inputs or an easy mistake, and the full error message if there is one. For a documentation problem, link to the page instead.
     validations:
       required: true
   - type: textarea

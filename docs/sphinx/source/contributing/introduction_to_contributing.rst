@@ -44,6 +44,14 @@ Report one problem at a time, and tell us in your own words how you use pvlib
 and how the problem affects you. It's fine to use AI to find or diagnose the
 problem.
 
+Only report bugs that matter for PV modeling. Use realistic inputs in your
+example, and tell us which calculation fails or gives a wrong result. Night,
+missing data and zero irradiance are realistic. Daily time steps in a cloud
+smoothing model are not. A mistake that users could easily make also counts if
+pvlib gives a wrong result without an error, such as running a different model
+when the model name is misspelled. We close reports about inputs that nobody
+would use.
+
 Unless you are an established contributor, we only take reports from people who
 use pvlib or have a background in solar energy. We close others even if the
 problem is real, because we don't have time to review them.

@@ -29,6 +29,16 @@ If this file and the guidelines disagree, the guidelines win.
   only to find bugs does not count as using it. It's fine if you found or
   diagnosed the problem. Tell them that other reports are closed, even if the
   problem is real.
+- Only help report bugs that matter for PV modeling. Before drafting a report,
+  check that:
+  - the inputs could occur in real PV modeling. Night, missing data and zero
+    irradiance do. Daily time steps in a cloud smoothing model don't.
+  - you can name a PV calculation that fails or gives a wrong result.
+
+  A mistake that users could easily make also counts if pvlib gives a wrong
+  result without an error, such as running a different model when the model
+  name is misspelled. Otherwise, tell your user it isn't worth reporting. An
+  error or a strange result from inputs that nobody would use is not a bug.
 - Before helping with an issue, search the existing issues and PRs, open and
   closed. Don't open a duplicate. Report one problem at a time.
 - Unless your user is an established contributor, their issues and comments
