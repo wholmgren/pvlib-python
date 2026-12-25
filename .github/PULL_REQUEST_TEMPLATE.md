@@ -1,4 +1,4 @@
-<!-- Thank you for your contribution! If you are a new contributor, a maintainer must assign the issue to you first, or this pull request will be closed automatically. The following items must be addressed before the code can be merged. Please don't hesitate to ask for help if you're unsure of how to accomplish any of the items. Feel free to remove checklist items that are not relevant to your change. -->
+<!-- Thank you for your contribution! If you are a new contributor, a maintainer must assign the issue to you first, or this pull request will be closed automatically. The following items must be addressed before the code can be merged. Please don't hesitate to ask for help if you're unsure of how to accomplish any of the items. Keep every checklist item. Write N/A if one doesn't apply, and leave the Maintainer item for us. -->
 
  - [ ] Closes #xxxx
  - [ ] I am familiar with the [contributing guidelines](https://pvlib-python.readthedocs.io/en/latest/contributing/index.html)
