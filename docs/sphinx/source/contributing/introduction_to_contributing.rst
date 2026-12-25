@@ -80,6 +80,18 @@ for something you send to us, these rules are mandatory:
   the issue to you or, if you are an established contributor, invited a PR. We
   will close other PRs.
 * State the AI tool and exact model version you used in every issue and PR.
+* Write comments and answer questions in your own words, so that people know
+  they are talking to a person. If you post text that AI wrote, put it in a
+  note box. You don't need the box if AI only translated your text or fixed
+  the grammar.
+
+  .. code-block:: none
+
+     > [!NOTE]
+     > Written by <tool> (<exact model version>).
+     >
+     > The AI's text goes here.
+
 * Your PR must include the checklist.
 * You must edit your PR comments. We will close PRs that use multiple
   paragraphs to explain what you are doing. You didn't take time to edit,

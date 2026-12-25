@@ -46,6 +46,8 @@ Maintenance
   :ref:`getting-assigned`. (:pull:`XXXX`)
 * Only accept issue reports from people who use pvlib or have a background in
   solar energy. See :ref:`reporting-issues`. (:pull:`XXXX`)
+* Ask people to name the AI tool and model they used, and to mark comments
+  that AI wrote. See :ref:`guidance-for-using-ai`. (:pull:`XXXX`)
 
 
 Contributors
@@ -53,4 +55,3 @@ Contributors
 * Hunter Sandoval (:ghuser:`HunterSandoval`)
 * :ghuser:`musaaak`
 * Will Holmgren (:ghuser:`wholmgren`)
-

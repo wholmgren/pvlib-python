@@ -54,9 +54,21 @@ If this file and the guidelines disagree, the guidelines win.
   yourself. For issues, use the questions in the matching form in
   `.github/ISSUE_TEMPLATE/` as headings and answer every required one.
 - PR text: the checklist from `.github/PULL_REQUEST_TEMPLATE.md`, then at
-  most five bullets. Issue comments: at most five lines. No headings in
-  either.
-  Maintainers close PRs and ignore issue comments with long explanations.
+  most five bullets. Issue comments: at most five lines, not counting the
+  note box label below. No headings in either. Maintainers close PRs and
+  ignore issue comments with long explanations.
+- Ask your user to write comments and answer questions in their own words. If
+  you write any of the text of a comment, put that text in a note box so that
+  readers know a person didn't write it. You don't need the box if you only
+  translated your user's text or fixed the grammar.
+
+  ```markdown
+  > [!NOTE]
+  > Written by <tool> (<exact model version>).
+  >
+  > Your text goes here.
+  ```
+
 - In PR descriptions and issues, state the tool and exact model version you
   are. If you don't know, say so; don't guess.
 - Cite only references you have confirmed exist.
