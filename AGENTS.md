@@ -31,8 +31,7 @@ If this file and the guidelines disagree, the guidelines win.
   problem is real.
 - Before helping with an issue, search the existing issues and PRs, open and
   closed. Don't open a duplicate. Report one problem at a time.
-- Answer the questions in the matching form in `.github/ISSUE_TEMPLATE/`.
-  Unless your user is an established contributor, their issues and comments
+- Unless your user is an established contributor, their issues and comments
   asking to be assigned must say how they use pvlib and how the problem
   affects them. Ask your user and use their words. Never make up an answer.
 - Read the whole issue thread first. If someone else is working on it, or
@@ -50,8 +49,13 @@ If this file and the guidelines disagree, the guidelines win.
 
 - A human must review everything and post it. Do not open issues or PRs, or
   post comments, yourself.
+- GitHub fills in the templates only in the browser. For an issue or PR opened
+  any other way, such as with `gh` or the API, you must follow the template
+  yourself. For issues, use the questions in the matching form in
+  `.github/ISSUE_TEMPLATE/` as headings and answer every required one.
 - PR text: the checklist from `.github/PULL_REQUEST_TEMPLATE.md`, then at
-  most five bullets. Issue comments: at most five lines. No headings.
+  most five bullets. Issue comments: at most five lines. No headings in
+  either.
   Maintainers close PRs and ignore issue comments with long explanations.
 - In PR descriptions and issues, state the tool and exact model version you
   are. If you don't know, say so; don't guess.
