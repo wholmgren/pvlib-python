@@ -1,0 +1,73 @@
+name: Label Reports From Accounts Active In Many Projects
+
+on:
+  issues:
+    types: opened
+
+jobs:
+  # Tells maintainers that a new contributor has recently posted in many other
+  # projects. It says nothing about whether the report is good, so it only adds
+  # a label. Maintainers decide what to do with the issue.
+  label:
+    if: github.repository == 'pvlib/pvlib-python'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/github-script@v9
+        with:
+          script: |
+            // Label issues from people who opened issues or pull requests in at
+            // least this many other people's projects in the last DAYS days.
+            const MIN_PROJECTS = 10;
+            const DAYS = 30;
+            // Contributors with at least this many merged pull requests are
+            // exempt. Keep this the same as in welcome.yml.
+            const MIN_MERGED_PRS = 2;
+
+            const issue = context.payload.issue;
+            const author = issue.user.login;
+            const { owner, repo } = context.repo;
+
+            const TEAM = ["OWNER", "MEMBER", "COLLABORATOR"];
+            if (TEAM.includes(issue.author_association) ||
+                issue.user.type === "Bot") {
+              return;
+            }
+
+            const since = new Date(
+              new Date(issue.created_at).getTime() - DAYS * 24 * 60 * 60 * 1000
+            ).toISOString().slice(0, 10);
+            const others = `author:${author} is:public created:>=${since} ` +
+              `-repo:${owner}/${repo} -user:${author}`;
+            const found = await github.graphql(
+              `query($merged: String!, $issues: String!, $prs: String!) {
+                merged: search(query: $merged, type: ISSUE, first: 1) {
+                  issueCount
+                }
+                issues: search(query: $issues, type: ISSUE, first: 100) {
+                  nodes { ... on Issue { repository { nameWithOwner } } }
+                }
+                prs: search(query: $prs, type: ISSUE, first: 100) {
+                  nodes { ... on PullRequest { repository { nameWithOwner } } }
+                }
+              }`,
+              {
+                merged: `repo:${owner}/${repo} is:pr is:merged author:${author}`,
+                issues: `${others} is:issue`,
+                prs: `${others} is:pr`,
+              });
+            const projects = new Set(
+              [...found.issues.nodes, ...found.prs.nodes]
+                .map((node) => node?.repository?.nameWithOwner)
+                .filter(Boolean));
+            core.info(`${author}: ${projects.size} other projects since ` +
+              `${since}, ${found.merged.issueCount} merged pull requests here`);
+
+            if (found.merged.issueCount < MIN_MERGED_PRS &&
+                projects.size >= MIN_PROJECTS) {
+              await github.rest.issues.addLabels({
+                owner, repo, issue_number: issue.number,
+                labels: ["many projects"],
+              });
+            }
