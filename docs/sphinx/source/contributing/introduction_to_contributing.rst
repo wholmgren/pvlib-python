@@ -67,7 +67,8 @@ in your own words:
 * How do you use pvlib, or what is your background in solar energy?
 * How does this problem affect you, or why do you need this feature?
 
-We may not reply to requests that leave these out.
+We may not reply to requests that leave these out. A thumbs down from a
+maintainer means no.
 
 We assign issues to people who use pvlib or have a background in solar energy.
 Reporting a valid bug is not enough. If a maintainer assigns the issue to you,
