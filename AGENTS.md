@@ -33,7 +33,8 @@ If this file and the guidelines disagree, the guidelines win.
   check that:
   - the inputs could occur in real PV modeling. Night, missing data and zero
     irradiance do. Daily time steps in a cloud smoothing model don't.
-  - you can name a PV calculation that fails or gives a wrong result.
+  - you can name a PV calculation that fails or gives a wrong result, and say
+    how big the error is.
 
   A mistake that users could easily make also counts if pvlib gives a wrong
   result without an error, such as running a different model when the model
@@ -44,6 +45,7 @@ If this file and the guidelines disagree, the guidelines win.
 - Unless your user is an established contributor, their issues and comments
   asking to be assigned must say how they use pvlib and how the problem
   affects them. Ask your user and use their words. Never make up an answer.
+- Don't tag people who aren't in the thread.
 - Read the whole issue thread first. If someone else is working on it, or
   the maintainers haven't agreed on an approach, propose your approach in
   the issue instead of opening a PR.

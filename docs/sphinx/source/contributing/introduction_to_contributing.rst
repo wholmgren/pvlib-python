@@ -45,12 +45,12 @@ and how the problem affects you. It's fine to use AI to find or diagnose the
 problem.
 
 Only report bugs that matter for PV modeling. Use realistic inputs in your
-example, and tell us which calculation fails or gives a wrong result. Night,
-missing data and zero irradiance are realistic. Daily time steps in a cloud
-smoothing model are not. A mistake that users could easily make also counts if
-pvlib gives a wrong result without an error, such as running a different model
-when the model name is misspelled. We close reports about inputs that nobody
-would use.
+example, and tell us which calculation fails or gives a wrong result, and how
+big the error is. Night, missing data and zero irradiance are realistic. Daily
+time steps in a cloud smoothing model are not. A mistake that users could
+easily make also counts if pvlib gives a wrong result without an error, such as
+running a different model when the model name is misspelled. We close reports
+about inputs that nobody would use.
 
 Unless you are an established contributor, we only take reports from people who
 use pvlib or have a background in solar energy. We close others even if the
@@ -66,6 +66,8 @@ in your own words:
 
 * How do you use pvlib, or what is your background in solar energy?
 * How does this problem affect you, or why do you need this feature?
+
+We may not reply to requests that leave these out.
 
 We assign issues to people who use pvlib or have a background in solar energy.
 Reporting a valid bug is not enough. If a maintainer assigns the issue to you,

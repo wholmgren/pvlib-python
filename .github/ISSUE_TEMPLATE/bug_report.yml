@@ -23,7 +23,8 @@ body:
       label: Describe the bug
       description: >-
         What happened, and what did you expect to happen? Which PV modeling
-        calculation fails or gives a wrong result? Keep it short.
+        calculation fails or gives a wrong result, and how big is the error?
+        Keep it short.
     validations:
       required: true
   - type: textarea
