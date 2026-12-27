@@ -112,6 +112,14 @@ Instructions for AI coding agents are in
 `AGENTS.md <https://github.com/pvlib/pvlib-python/blob/main/AGENTS.md>`_.
 
 
+.. _blocking-accounts:
+
+Blocking accounts
+~~~~~~~~~~~~~~~~~
+We may block accounts that ignore the rules on this page, post comments that no
+person has reviewed, or post comments that add nothing to the discussion.
+
+
 .. _easy-ways-to-contribute:
 
 Easy ways to contribute
